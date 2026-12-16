@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="680" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a2e">JPEG Compression Pipeline — DCT Energy Compaction</text>
+  <text x="600" y="68" text-anchor="middle" font-size="14" fill="#555">Separate broad shape from fine detail, then round the detail away. Only quantization loses information.</text>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+
+  <!-- ===== Encoder pipeline ===== -->
+  <text x="40" y="112" font-size="15" font-weight="700" fill="#1a1a2e">ENCODER</text>
+
+  <!-- stage boxes: x, w=158, gap arrow 22 ; 6 boxes -->
+  <!-- 1 image -->
+  <g>
+    <rect x="40" y="128" width="158" height="118" rx="10" fill="#e8f0fe" stroke="#3b6ea5" stroke-width="1.6"/>
+    <text x="119" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">Image</text>
+    <text x="119" y="178" text-anchor="middle" font-size="12" fill="#333">256 × 256 grayscale</text>
+    <text x="119" y="196" text-anchor="middle" font-size="12" fill="#333">65,536 bytes raw</text>
+    <text x="119" y="222" text-anchor="middle" font-size="11" fill="#666">mostly smooth:</text>
+    <text x="119" y="237" text-anchor="middle" font-size="11" fill="#666">neighbours look alike</text>
+  </g>
+  <!-- 2 blocks -->
+  <g>
+    <rect x="220" y="128" width="158" height="118" rx="10" fill="#e8f0fe" stroke="#3b6ea5" stroke-width="1.6"/>
+    <text x="299" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">8×8 Blocks</text>
+    <text x="299" y="178" text-anchor="middle" font-size="12" fill="#333">1,024 blocks</text>
+    <text x="299" y="196" text-anchor="middle" font-size="12" fill="#333">level shift −128</text>
+    <text x="299" y="222" text-anchor="middle" font-size="11" fill="#666">cut photo into</text>
+    <text x="299" y="237" text-anchor="middle" font-size="11" fill="#666">postage stamps</text>
+  </g>
+  <!-- 3 DCT -->
+  <g>
+    <rect x="400" y="128" width="158" height="118" rx="10" fill="#e6f4ea" stroke="#2e7d4f" stroke-width="1.6"/>
+    <text x="479" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">DCT</text>
+    <text x="479" y="178" text-anchor="middle" font-size="12" fill="#333">F = D · B · Dᵀ</text>
+    <text x="479" y="196" text-anchor="middle" font-size="12" fill="#333">lossless, energy kept</text>
+    <text x="479" y="222" text-anchor="middle" font-size="11" fill="#666">broad shape vs</text>
+    <text x="479" y="237" text-anchor="middle" font-size="11" fill="#666">fine ripples</text>
+  </g>
+  <!-- 4 quantization -->
+  <g>
+    <rect x="580" y="128" width="158" height="118" rx="10" fill="#fdecea" stroke="#b3261e" stroke-width="2"/>
+    <text x="659" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#b3261e">Quantization</text>
+    <text x="659" y="178" text-anchor="middle" font-size="12" fill="#333">round(F / Q-table)</text>
+    <text x="659" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#b3261e">★ LOSSY STEP</text>
+    <text x="659" y="222" text-anchor="middle" font-size="11" fill="#666">fine detail → 0</text>
+    <text x="659" y="237" text-anchor="middle" font-size="11" fill="#666">quality knob lives here</text>
+  </g>
+  <!-- 5 entropy -->
+  <g>
+    <rect x="760" y="128" width="158" height="118" rx="10" fill="#fef7e0" stroke="#b58900" stroke-width="1.6"/>
+    <text x="839" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">Entropy Coding</text>
+    <text x="839" y="178" text-anchor="middle" font-size="12" fill="#333">zigzag + RLE</text>
+    <text x="839" y="196" text-anchor="middle" font-size="12" fill="#333">+ Huffman</text>
+    <text x="839" y="222" text-anchor="middle" font-size="11" fill="#666">zeros cost</text>
+    <text x="839" y="237" text-anchor="middle" font-size="11" fill="#666">almost nothing</text>
+  </g>
+  <!-- 6 file -->
+  <g>
+    <rect x="940" y="128" width="220" height="118" rx="10" fill="#f3e8fd" stroke="#7b1fa2" stroke-width="1.6"/>
+    <text x="1050" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">JPEG File</text>
+    <text x="1050" y="182" text-anchor="middle" font-size="13" fill="#333">quality 75, smooth scene:</text>
+    <text x="1050" y="206" text-anchor="middle" font-size="16" font-weight="700" fill="#7b1fa2">≈ 5,292 B  (12.4×)</text>
+    <text x="1050" y="230" text-anchor="middle" font-size="12" fill="#333">PSNR 43.06 dB · 6.32% coeffs kept</text>
+  </g>
+
+  <!-- arrows encoder -->
+  <g stroke="#444" stroke-width="1.8">
+    <line x1="198" y1="187" x2="216" y2="187" marker-end="url(#arr)"/>
+    <line x1="378" y1="187" x2="396" y2="187" marker-end="url(#arr)"/>
+    <line x1="558" y1="187" x2="576" y2="187" marker-end="url(#arr)"/>
+    <line x1="738" y1="187" x2="756" y2="187" marker-end="url(#arr)"/>
+    <line x1="918" y1="187" x2="936" y2="187" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- coefficient energy mini-map -->
+  <g>
+    <text x="40" y="292" font-size="15" font-weight="700" fill="#1a1a2e">WHERE THE ENERGY GOES (one 8×8 block after DCT)</text>
+    <!-- grid 8x8 cells 26px, origin 60,310 ; shading: energy concentrated top-left -->
+    <g stroke="#ffffff" stroke-width="1">
+      <!-- row 0 -->
+      <rect x="60" y="310" width="26" height="26" fill="#1a5276"/><rect x="86" y="310" width="26" height="26" fill="#2e86c1"/><rect x="112" y="310" width="26" height="26" fill="#5dade2"/><rect x="138" y="310" width="26" height="26" fill="#aed6f1"/><rect x="164" y="310" width="26" height="26" fill="#d6eaf8"/><rect x="190" y="310" width="26" height="26" fill="#eaf2f8"/><rect x="216" y="310" width="26" height="26" fill="#f4f8fb"/><rect x="242" y="310" width="26" height="26" fill="#fbfcfc"/>
+      <!-- row 1 -->
+      <rect x="60" y="336" width="26" height="26" fill="#2e86c1"/><rect x="86" y="336" width="26" height="26" fill="#5dade2"/><rect x="112" y="336" width="26" height="26" fill="#aed6f1"/><rect x="138" y="336" width="26" height="26" fill="#d6eaf8"/><rect x="164" y="336" width="26" height="26" fill="#eaf2f8"/><rect x="190" y="336" width="26" height="26" fill="#f4f8fb"/><rect x="216" y="336" width="26" height="26" fill="#fbfcfc"/><rect x="242" y="336" width="26" height="26" fill="#fbfcfc"/>
+      <!-- row 2 -->
+      <rect x="60" y="362" width="26" height="26" fill="#5dade2"/><rect x="86" y="362" width="26" height="26" fill="#aed6f1"/><rect x="112" y="362" width="26" height="26" fill="#d6eaf8"/><rect x="138" y="362" width="26" height="26" fill="#eaf2f8"/><rect x="164" y="362" width="26" height="26" fill="#f4f8fb"/><rect x="190" y="362" width="26" height="26" fill="#fbfcfc"/><rect x="216" y="362" width="26" height="26" fill="#fbfcfc"/><rect x="242" y="362" width="26" height="26" fill="#fbfcfc"/>
+      <!-- rows 3-7 fade out -->
+      <rect x="60" y="388" width="26" height="26" fill="#aed6f1"/><rect x="86" y="388" width="26" height="26" fill="#d6eaf8"/><rect x="112" y="388" width="208" height="26" fill="#f7fafc"/>
+      <rect x="60" y="414" width="26" height="26" fill="#d6eaf8"/><rect x="86" y="414" width="234" height="26" fill="#fbfcfc"/>
+      <rect x="60" y="440" width="260" height="78" fill="#fbfcfc"/>
+    </g>
+    <rect x="60" y="310" width="208" height="208" fill="none" stroke="#999" stroke-width="1.2"/>
+    <text x="73" y="327" font-size="11" font-weight="700" fill="#ffffff">DC</text>
+    <text x="285" y="330" font-size="12" fill="#333">← DC: average brightness (keep accurately)</text>
+    <text x="285" y="356" font-size="12" fill="#333">low frequencies: broad shape (keep)</text>
+    <text x="285" y="470" font-size="12" fill="#333">high frequencies: fine ripples →</text>
+    <text x="285" y="490" font-size="12" fill="#333">quantized to 0, eyes barely notice</text>
+    <text x="164" y="545" text-anchor="middle" font-size="11" fill="#666">horizontal frequency →</text>
+  </g>
+
+  <!-- measured trade-off chart -->
+  <g>
+    <text x="640" y="292" font-size="15" font-weight="700" fill="#1a1a2e">MEASURED TRADE-OFF (smooth scene, 256×256)</text>
+    <!-- axes: plot x 680..1140, y 330..518 ; bars = est size KB, line labels PSNR -->
+    <line x1="680" y1="518" x2="1150" y2="518" stroke="#999" stroke-width="1.2"/>
+    <line x1="680" y1="330" x2="680" y2="518" stroke="#999" stroke-width="1.2"/>
+    <text x="672" y="334" text-anchor="end" font-size="11" fill="#666">8.4 KB</text>
+    <text x="672" y="522" text-anchor="end" font-size="11" fill="#666">0</text>
+    <!-- bars: height = bytes/8414*188 ; q95 8414->188, q90 6818->152, q75 5292->118, q50 4295->96, q25 2991->67, q10 2037->46 -->
+    <g fill="#3b6ea5">
+      <rect x="705" y="330" width="52" height="188"/>
+      <rect x="785" y="366" width="52" height="152"/>
+      <rect x="865" y="400" width="52" height="118" fill="#2e7d4f"/>
+      <rect x="945" y="422" width="52" height="96"/>
+      <rect x="1025" y="451" width="52" height="67"/>
+      <rect x="1105" y="472" width="40" height="46"/>
+    </g>
+    <g font-size="11" fill="#333" text-anchor="middle">
+      <text x="731" y="320">56.4 dB</text>
+      <text x="811" y="356">50.8 dB</text>
+      <text x="891" y="390" font-weight="700" fill="#2e7d4f">43.1 dB ★</text>
+      <text x="971" y="412">38.9 dB</text>
+      <text x="1051" y="441">35.8 dB</text>
+      <text x="1125" y="462">32.5 dB</text>
+    </g>
+    <g font-size="12" fill="#333" text-anchor="middle">
+      <text x="731" y="538">q95</text>
+      <text x="811" y="538">q90</text>
+      <text x="891" y="538" font-weight="700">q75</text>
+      <text x="971" y="538">q50</text>
+      <text x="1051" y="538">q25</text>
+      <text x="1125" y="538">q10</text>
+    </g>
+    <text x="915" y="562" text-anchor="middle" font-size="11" fill="#666">bar = estimated file size · label = PSNR (higher = closer to original)</text>
+    <text x="915" y="582" text-anchor="middle" font-size="11" fill="#666">★ knee of the curve: q75 stays above 40 dB (transparent) at 12.4× smaller</text>
+  </g>
+
+  <!-- decoder note -->
+  <rect x="40" y="606" width="1120" height="46" rx="8" fill="#f7f7f7" stroke="#ccc"/>
+  <text x="600" y="626" text-anchor="middle" font-size="13" fill="#333"><tspan font-weight="700">Decoder</tspan> runs it backwards: Huffman-decode → dequantize (× Q-table; rounded-away detail does not come back) → inverse DCT → +128.</text>
+  <text x="600" y="645" text-anchor="middle" font-size="12" fill="#666">Noisy image warning: noise is pure fine detail — same pipeline only reaches 2.8× at q75 with PSNR 28.6 dB.</text>
+</svg>
